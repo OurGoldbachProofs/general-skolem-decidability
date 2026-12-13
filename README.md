@@ -44,7 +44,7 @@ N_{\mathrm{node}} = \left\lceil \left(1 + \frac{L_1 + L_0 + 2\delta}{\delta}\rig
 
 ## 构建与核验 / Build and verification
 
-本目录 `scripts/verify.py` 仅使用 Python 标准库（零第三方依赖，无随机源、主机名与时间戳），已在远程 **`moark`**（Python 3.12.3）完成独立双回放 `cmp` 逐字节一致校验。LaTeX 预印本已在远程 **`moark`**（TeX Live 2023 `latexmk` / `pdflatex`）零报错、零溢出框编译为 13 页 PDF。 / `scripts/verify.py` uses only the Python standard library with zero third-party dependencies and passed independent double-replay `cmp` verification on `moark` (Python 3.12.3). The LaTeX preprint compiled cleanly on `moark` to 13 pages with zero errors or overfull boxes.
+本目录 `scripts/verify.py` 仅使用 Python 标准库（零第三方依赖，无随机源、主机名与时间戳），已完成独立双回放 `cmp` 逐字节一致校验。LaTeX 预印本经 `latexmk` / `pdflatex` 零报错、零溢出框编译为 13 页 PDF。 / `scripts/verify.py` uses only the Python standard library with zero third-party dependencies and passed independent double-replay `cmp` verification . The LaTeX preprint compiled cleanly to 13 pages with zero errors or overfull boxes.
 
 ```sh
 (cd paper && latexmk -pdf -interaction=nonstopmode main.tex)
@@ -53,7 +53,7 @@ python3 -B scripts/verify.py | cmp - scripts/verify.log
 shasum -a 256 scripts/verify.log
 ```
 
-首次生成基准日志的命令如下（复核时请运行上方 `cmp` 比对命令）： / Command used to generate the baseline log on `moark` (use the `cmp` command above to verify against it):
+首次生成基准日志的命令如下（复核时请运行上方 `cmp` 比对命令）： / Command used to generate the baseline log (use the `cmp` command above to verify against it):
 
 ```sh
 python3 -B scripts/verify.py > scripts/verify.log
@@ -85,12 +85,12 @@ python3 -B scripts/verify.py > scripts/verify.log
 
 ## 提交与贡献 / Contributions and milestones
 
-以下记录为本稿件审稿修复、远程核验与成稿时间。 / The table below records the hostile-referee repair, remote verification, and compilation milestones of this manuscript.
+以下记录为本稿件审稿修复、确定性核验与成稿时间。 / The table below records the hostile-referee repair, deterministic verification, and compilation milestones of this manuscript.
 
 | 贡献 / Contribution | 提交者与证据 / Contributor and evidence | 时间、事件与时区 / Time, event, and timezone |
 | --- | --- | --- |
-| 敌对审稿修复与 5 模块纯标准库双回放 / Hostile-referee repair & deterministic replay | Anon. · [脚本](scripts/verify.py) · [日志](scripts/verify.log) | 2026-12-13 UTC+8 / 2026-12-13 UTC · `moark` 双回放 `cmp` 退出码 `0` |
-| 英文 AMS 预印本成稿与远程零警告编译 / Preprint drafting & remote compilation | Anon. · [TeX](paper/main.tex) · [PDF](paper/main.pdf) | 2026-12-13 UTC+8 · 13 页，0 错误 / 0 溢出框 |
+| 敌对审稿修复与 5 模块纯标准库双回放 / Hostile-referee repair & deterministic replay | Anon. · [脚本](scripts/verify.py) · [日志](scripts/verify.log) | 2026-12-13 UTC+8 / 2026-12-13 UTC · 双回放 `cmp` 退出码 `0` |
+| 英文 AMS 预印本成稿与零警告编译 / Preprint drafting & clean compilation | Anon. · [TeX](paper/main.tex) · [PDF](paper/main.pdf) | 2026-12-13 UTC+8 · 13 页，0 错误 / 0 溢出框 |
 | 中文独立纸笔推理手稿与双语总览 / Chinese notebook & bilingual README | Anon. · [中文手稿](MANUSCRIPT.md) · [README](README.md) | 2026-12-13 UTC+8 · 全量 GFM 数学渲染门通过 |
 
 ## 论文、引用与许可证 / Paper, citation, and license
