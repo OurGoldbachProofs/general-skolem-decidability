@@ -1,0 +1,26 @@
+Tool 13 | General Skolem Decidability, Fixed-Order P, and Dominant-Simple Positivity
+
+MODULE 1 - Five adversarial order 5-8 recurrences (0 <= n <= 10,000)
+ [Skolem-A] order=5 zeros=1 sample=[1] checked=10001 last_n=10000 L=41743.872699 N=2.639057 h=41743.872699 maxN=2.639057 last(L<=N)=0
+ [Skolem-B] order=6 zeros=1 sample=[0] checked=10001 last_n=10000 L=2717.675362 N=27.631021 h=2731.490873 maxN=27.631021 last(L<=N)=40
+ [Skolem-C] order=7 zeros=3 sample=[0, 1, 7] checked=9999 last_n=10000 L=10986.122887 N=23.313033 h=10992.624677 maxN=27.629321 last(L<=N)=0
+ [Skolem-C-cancel] (n, gcd, rad_prim, rad_raw) = [(10, 5, 7, 35), (20, 15, 1, 65)]
+ [Skolem-D] order=8 zeros=5002 sample=[0, 2, 3, 4, 6, 8] checked=5000 last_n=9999 L=16091.160249 N=0.000000 h=16091.237210 maxN=0.000000 last(L<=N)=1
+ [Skolem-E] order=8 zeros=2 sample=[1, 2] checked=10000 last_n=10000 L=28329.300227 N=32.442966 h=28340.302277 maxN=34.522108 last(L<=N)=4
+ [Skolem-E-cusp] n=1,2 minimal-zero-sum & p=5 non-contact: [(1, (1, 1, -3, 1), 1), (2, (26, 126, -153, 1), 91)]
+
+MODULE 2 - H_4 singular curve counterexample y(2^j) = [4^j : -(1-2^j)^2 : -2^(j+1) : 1]
+ [Skolem-2] j=2..60 all 14 proper subsums nonzero; max R_Q/h = 0.646241 (at j=2) <= 0.75 PASS
+
+MODULE 3 - Exact rational M_comp=0 identity (8), torsion bound, and stopping rule (14)
+ [Skolem-3] M_comp=0 exact rational identity (8): 240 checks (a=1..5) PASS
+ [Skolem-3] Torsion bound phi(q)^2 >= q/2 (1<=q<=2000, min=1/2) & stopping rule (14) PASS
+
+MODULE 4 - Exact rational Newton-Hensel Jordan-Chevalley splitting T = S(I+N) over Q
+ [Skolem-4] 7x7 companion matrix T=S(I+N) over Q: f(S)=0, SN=NS, N^4=0!=N^3, monic gcd(F_j) = X - 7 PASS
+
+MODULE 5 - Local-global prime-power counterexample & repeated-dominant-root positivity wall
+ [Skolem-5] Bacik v_n=(1+2^n)(1+(-4)^n): nonzero n<=500, solvable mod p^a (all 24 odd p<=97, a=1..2), unsolvable mod 15 PASS
+ [Skolem-5] Repeated-dominant-root wall (order 6, lambda=(3+4i)/5, c=2): 1 negative indices in n<=1000 (first 6: [27]) PASS
+
+ALL TOOL 13 CHECKS PASSED.

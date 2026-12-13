@@ -1,0 +1,886 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\IfFileExists{rsfs10.tfm}{\usepackage{mathrsfs}}{\let\mathscr\mathcal}
+\usepackage[margin=1.28in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Effective zero sets and positivity for linear recurrences},pdfauthor={Anon.}}
+\emergencystretch=1.5em
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\HH}{h_{B,\mathrm{pres}}}
+\theoremstyle{plain}
+\newtheorem*{one}{Theorem 1}
+\newtheorem*{two}{Theorem 2}
+\newtheorem*{three}{Theorem 3}
+\title[Effective zero sets and positivity]{Effective Skolem--Mahler--Lech, polynomial time in fixed order, and positivity for recurrences with simple dominant terms}
+\author{Anon.}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+We compute all zero indices of a linear recurrence over the algebraic
+numbers from the effective truncated Vojta inequality. On each exceptional
+subvariety a residue calculation proves bigness with only the coordinate
+boundary marked. A choice of generating sections gives height comparison
+with zero additive error. Descent in bounded degree gives deterministic
+polynomial time for integer data of each fixed order. Marking a second
+divisor gives a small-value estimate and decides positivity and ultimate
+positivity when the surviving dominant terms have constant coefficients.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}
+A zero among exponential terms gives a point on a hyperplane. Two
+different rates then compete. The height of a coordinate ratio can
+grow linearly even when both bases lie on the unit circle. Away from
+a fixed set of places the coordinate boundary costs only the logarithm
+of the index. The difficulty is to preserve this comparison on every
+exceptional subvariety, including singular ones.
+
+\begin{one}[Effective Skolem--Mahler--Lech]
+Given $k\ge1$ and exact algebraic numbers $c_i,u_i$ for $0\le i<k$,
+put $u_{j+k}=\sum_{i<k}c_i u_{j+i}$ for $j\ge0$. A uniform halting
+algorithm computes a finite $E\subset\N_0$ and a finite list of integer
+pairs $b_\nu\ge0$, $L_\nu>0$ such that
+\[
+ \{j\in\N_0:u_j=0\}=E\cup\bigcup_\nu(b_\nu+L_\nu\N_0).
+\]
+Repeated and zero characteristic roots are allowed. In particular the
+general Skolem problem is decidable.
+\end{one}
+
+Write $T_m$ for the complement of the coordinate hyperplanes in
+$\PP^{m-1}$, $H_m$ for $\sum_i y_i=0$, and
+\[
+ U_m=(H_m\cap T_m)\setminus
+ \bigcup_{\varnothing\ne I\subsetneq\{1,\ldots,m\}}
+ \left\{\sum_{i\in I}y_i=0\right\}.
+\]
+For a number field $F$ put $e_F=[F:\Q]$ and
+$d(F)=e_F^{-1}\log|\operatorname{Disc}F|$. At finite places use
+$|z|_w=(\Nm w)^{-v_w(z)}$ with integral normalized valuation and
+$\Nm w=\#\kappa(w)$. Count each embedding separately at infinity.
+Write $h(y)=e_F^{-1}\sum_w\log\max_i|y_i|_w$ and $h(z)=h([z:1])$
+for scalars. For $S$ containing infinity put
+\[
+ R_{F,S}(y)=\frac1{e_F}\sum_{\substack{w\notin S\\
+ \exists i,j:\ v_w(y_i)\ne v_w(y_j)}}\log\Nm w,
+ \qquad R_F=R_{F,S_\infty}.
+\]
+The product formula gives scale invariance. Heights are absolute,
+whereas truncated counts can decrease under ramification.
+
+\begin{two}
+For $m\ge2$, $b\ge1$ one can compute nonnegative integers
+$A_{m,b},B_{m,b}$ such that for $e_F\le b$ and $y\in U_m(F)$,
+\begin{equation}\label{uniform}
+ h(y)\le A_{m,b}\{d(F)+R_F(y)\}+B_{m,b}.
+\end{equation}
+For integer coefficients and initial values bounded in modulus by
+$M\ge2$, every zero outside simultaneous vanishing of all merged
+polynomials on its tail class satisfies $j\le C_k(1+\log M)$ with
+computable $C_k$. Identically zero classes are output whole.
+For every fixed $k$ the decision problem is in $\mathsf P$ and the
+entire description in Theorem 1 takes deterministic polynomial time
+in the binary input length.
+\end{two}
+
+\begin{three}
+The zero-set algorithm extends to bilateral recurrences admitting an
+extension, simultaneous zeros of finitely many recurrences and equations
+\[
+ \sum_i P_i(n)\prod_{\ell=1}^s b_{i\ell}^{n^\ell}=0
+ \quad(P_i\in\overline{\Q}[X],\ b_{i\ell}\in\overline{\Q}^\times).
+\]
+For real-valued algebraic recurrences both nonnegativity everywhere
+and eventual nonnegativity are decidable if, after torsion splitting
+and merging, every nonzero tail class has constant polynomial
+coefficients at all its roots of largest modulus.
+\end{three}
+
+\subsection{Scope and antecedents}
+Skolem's Stockholm report of 1934 appeared in 1935 \cite{Sk}.
+The structure question precedes its modern algorithmic formulation.
+Lipton et al.\ \cite[Theorems 4.1 and 5.1]{Li} treat reversible integer
+recurrences through order seven and order five under a local-global
+hypothesis. Reversibility here requires integral backward values.
+Bilu et al.\ \cite{Bi} use weak $p$-adic Schanuel for a bilateral
+reduction and also the exponential local-global principle for termination
+on simple sequences. Bacik, Ouaknine, Purser and Worrell
+\cite[Theorems 4 and 5]{BO} treat $p$-adic zeros and coprime
+simultaneous Skolem under $p$-adic Schanuel. We refer to version 4
+for the correction to the conference Lemma 10. Bacik's separate
+paper \cite{Ba} studies simultaneous local-global criteria.
+Luca, Ouaknine and Worrell \cite{LOW} obtain a large-height bound
+under strengthened Cram\'er--Granville gaps for suitable primes.
+A density-one test set alone leaves possible exceptional indices.
+Ouaknine and Worrell \cite{OWU,OWP} decide ultimate positivity for
+simple sequences and explain the order-six approximation obstruction.
+
+Our comparison through 13 December 2026 concerns these papers, the
+OpenAI release and the following announcements. Alp\"oge's 7 December
+statement archive \cite{Al} already announces integer decidability and
+the full zero set. The recorded SHA-256, in two consecutive halves, is
+\begin{center}\small\ttfamily
+8320c39d8c43ba74d4ba5d3b2e3bb87a\\
+6340764d1c2e5d923d3f99f848636796
+\end{center}
+All 41 statement files end in a \texttt{sorry} placeholder, including
+\texttt{SkolemProblem.lean} and \texttt{EffectiveSubspace.lean}. Goel
+\cite[Theorem 2.2 and Lemma 2.5]{Go}
+derives overlapping polynomial-exponential bounds assuming the announced
+effective subspace statement. We use neither announcement and make no
+claim to first announcement or priority. Our contribution is an
+independent derivation from the proved Theorem A of family 383
+\cite{V}, including the fixed-order and sign results. Section 15 of
+that work already uses isomorphism opens and section cuts. We supply
+the branchwise bigness, presentations and termination arguments.
+
+\section{The arithmetic input and the geometry of a branch}
+We recall precisely the projective case of \cite[Theorem A]{V}.
+On a smooth projective integral $X/K$ over a number field, let $D$
+be reduced with geometric normal crossings and $A$ big. Present each
+height as a difference of projective heights from generating lists
+for globally generated bundles whose difference is the indicated bundle.
+Fix $S$ containing infinity, a proper model over $\OO_{K,S}$ and a
+closed subscheme of generic support $D$. Alternatively use homogeneous
+support equations in a fixed embedding, reducing both point and each
+equation primitively. For integer $r\ge1$ and rational $\eps>0$ one
+computes a proper closed $Z\supset D$ and integer $C>0$ with
+\begin{equation}\label{input}
+ h_{K_X+D}(x)\le d(F)+N_S^{(1)}(D,x)+\eps h_A(x)+C
+\end{equation}
+off $Z$, for $F=K(x)$, $[F:K]\le r$. A place of $F$ outside $S$
+meeting the mark contributes $\log\Nm w/e_F$ once. Geometric
+integrality is optional. We always take the model exclusions equal
+to $S$. The algorithm is invoked only after its geometric promises
+have been proved. This is our sole deep Diophantine input.
+
+\begin{lemma}\label{geometry}
+Let $V\subset H_m\cap T_m$ be closed in the torus, geometrically
+integral of dimension $d>0$, meeting $U_m$. Let
+$\pi:X\to\bar V$ be a smooth projective resolution with
+$D=(\pi^{-1}(\bar V\setminus T_m))_{\rm red}$ simple normal crossings
+geometrically. Then $B=K_X+D$ is big.
+\end{lemma}
+\begin{proof}
+Set $t_i=y_i/y_m$, $t_m=1$. Even the full geometric stabilizer is
+trivial. For $y\in V\cap U_m$ and a stabilizing $g$ one has
+$\sum_i g_i^j y_i=0$ for every $j\ge0$. For $s$ distinct coordinate
+values of $g$, the first $s$ equations invert by Vandermonde to give
+zero sums on the equal-value blocks. Thus $s=1$. For a cocharacter
+the same blocks arise by comparing Laurent coefficients.
+
+A resolution need not be finite. Nor would bigness after adding the
+interior exceptional divisors $E_{\rm int}$ suffice. Each $\pi^*t_i$
+is a unit off $D$ and locally a unit times integral powers of boundary
+parameters. Hence the forms $\omega_i=d\log(\pi^*t_i)$ have no poles
+at the generic points of $E_{\rm int}$. Their $d$-fold wedges are
+sections of $\det\Omega_X^1(\log D)=\OO_X(B)$. On the smooth
+isomorphism open they give the Pl\"ucker coordinates of
+\[
+ \gamma:V\dashrightarrow\operatorname{Gr}(d,m-1),\qquad
+ x\longmapsto\{(dt_i(v)/t_i(x))_{i<m}:v\in T_xV\}.
+\]
+The logarithmic differentials span there since the torus coordinates
+give an immersion.
+
+Suppose the image has dimension below $d$. Over its function field
+$L$ let $W$ be the generic plane. Cut an integral curve in the
+positive-dimensional geometric generic fibre on the indicated open
+and take its smooth projective completion after normalization over
+$\bar L$. Some $t_i$ varies on this curve. Each $c\in W^\perp$
+annihilates the vector of relative logarithmic differentials on it.
+At a zero or pole $P$ of a varying coordinate the residue gives
+\[
+ 0\ne a=(\operatorname{ord}_P t_i)_{i<m}\in\Z^{m-1},
+ \qquad c\cdot a=0.
+\]
+Thus $a\in W$ already over $L$. This gives one fixed integer direction
+at the generic point, without any countability argument. Consequently
+$\partial=\sum_{i<m}a_it_i\partial_{t_i}$ preserves $I(V)$, since
+$\partial f$ vanishes generically for every $f$ in the ideal.
+Apply successive powers starting at zero to $1+\sum_{i<m}t_i$.
+With $a_m=0$ the Vandermonde matrix on the distinct weights forces
+each weight sum to vanish. There are at least two blocks, impossible
+on $U_m$. Thus the image has dimension $d$. Divide by one generically
+nonzero wedge and choose $d$ algebraically independent ratios.
+Their monomials of degree at most $a$, cleared by the denominator
+to power $a$, give $h^0(X,aB)\ge\binom{a+d}{d}$.
+\end{proof}
+
+\subsection{Finite certificates}
+Use minimal polynomials and isolating data for algebraic numbers
+\cite{Co}. In the chart $y_m=1$ invert $\prod_{i<m}t_i$ by an extra
+variable. Use absolute primary decomposition of the radical over
+$\overline{\Q}$ and saturate closures by open denominators and
+irrelevant ideals \cite{GP}. For example on $H_4$ the equation
+$(y_1-y_4)^2-2(y_2-y_4)^2=0$ is rationally irreducible but splits
+into two lines. Keep every component meeting $U_m$, testing containment
+in each subsum hyperplane. Intersections of conjugates remain covered.
+
+More explicitly one can enumerate prime covers and check both radical
+inclusions by localization. Certify primality by Noether normalization
+over a polynomial ring, injectivity into the generic fibre by saturating
+the cleared linear relations of a finite module presentation, and a
+field generic fibre by an irreducible primitive-element polynomial.
+Factoring over the rational function field reduces by Gauss's lemma
+to polynomial factorization. Only finitely many coefficients enter a
+successful certificate. Adjoin them to the branch field $K'$ once,
+independently of any index.
+
+Resolve the projective closure and then principalize the pulled-back
+coordinate product on the smooth transform \cite[Theorems 2.4 and 2.5]{BEV}.
+Mark only its reduced support. Alternatively enumerate graphs in
+$\PP^N\times\bar V$, checking integrality and smoothness in affine
+charts by ideal membership and Jacobian minors. Check inverse formulas
+over a nonempty principal open $O\subset V$, including denominator
+covers and both compositions on the \emph{whole} inverse image.
+Projectivity gives properness. Split the reduced boundary geometrically
+and check smooth codimension one. For each $j$ components use the
+sum of their ideals, without radicalizing, and check emptiness or
+smooth codimension $j$. This detects tangencies and gives independent
+conormals, hence local parameters. Resolution ensures termination.
+Differential determinants, local boundary equations and their changes
+of frame now present $K_X,D$ and $H=\pi^*\OO(1)$ effectively.
+
+\section{Contact at each place}
+Lift only $y\in O(K')$ by the inverse, writing $x=\tilde x_n$ for
+an orbit point. Then $K'(x)=K'$. Points outside $O$ will descend
+without choosing a rational point on a singular fibre. Compose the
+graph of a closed embedding $j:X\hookrightarrow\PP^N$ and $\pi$
+with Segre. In coordinates $Z_{ri}=z_ry_i$ use the simultaneous tests
+\[
+ \prod_{i=1}^m Z_{ri}=0\qquad(0\le r\le N).
+\]
+Discard identically zero rows. Each equation has unit coefficient.
+Separately primitive $z,y$ give primitive Segre coordinates and at
+least one $z_r$ is a unit. Thus all tests vanish precisely when some
+primitive $y_i$ vanishes in the residue field. This proves termwise
+\begin{equation}\label{contact}
+ N_{S_1}^{(1)}(D,x)=R_{K',S_1}(y)
+\end{equation}
+even at reduction into the interior singular locus.
+
+For another finitely presented model, refine to principal charts for
+the projection, recording localization inverses, cover identities,
+gluing and target equations. If $g$ pulls back the coordinate product
+locally and $f_\ell$ define the mark, find
+$g^b=\sum a_\ell f_\ell$ modulo the chart ideal by inverting $g$
+and clearing powers. Do the reverse for each $f_\ell$ to get equality
+of supports. Clear denominators of all certificates including inverses
+of required scalar units and exclude primes of these denominators,
+equation contents and original model exclusions. Properness extends
+the point and separatedness identifies the projection. Power identities
+control support only, as the ideal $(x^2)$ illustrates.
+
+For $y_i=P_i(n)\alpha_i^n\ne0$, write $P_i=\sum_{j=0}^{d_i}b_{ij}X^j$.
+Choose $c\ge1$ integral clearing coefficient denominators. Include in
+$S_1$ infinity, primes over $c$ and nonunit places of the bases, using
+fractional ideal factorization. Outside $S_1$ unequal valuations force
+a positive valuation. With $e=e_{K'}$, the norm and triangle inequality give
+\begin{align*}
+ R_{K',S_1}(y)&\le e^{-1}\sum_i\log|N_{K'/\Q}(cP_i(n))|\\
+ &\le C_1\log(n+2)+C_2,\\
+ C_1&=\sum_i d_i,\qquad
+ C_2=e^{-1}\sum_{i,\sigma}\log\max\left(1,\sum_j|\sigma(cb_{ij})|\right).
+\end{align*}
+Alternatively sum the positive parts of $v_w(P_i(n))$ with normalized
+weights over all finite places. These are bounded by the heights of
+the inverses, giving $R_{K',S_1}(y)\le\sum_i h(P_i(n))$.
+
+\section{A height presentation with zero comparison error}
+Write $Y_j=\pi^*y_j$, $R=\operatorname{div}Y_m$. The bundle $H$
+may contract curves. Nevertheless the sequence
+\[
+ 0\longrightarrow\OO_X(aB-H)\xrightarrow{\cdot Y_m}
+ \OO_X(aB)\longrightarrow\OO_R(aB)\longrightarrow0
+\]
+produces a nonzero $s\in H^0(X,aB-H)$ for some $a\ge1$.
+Indeed choose a sufficiently positive very ample $L$ with $L-B$
+generated and a section of $L-B$ avoiding the finitely many associated
+points of $R$. Multiplication by its $a$th power embeds the last
+sheaf in $\OO_R(aL)$. Its section count is $O(a^{d-1})$ by the
+Hilbert polynomial \cite[Chapters II and III]{Ha}, whereas
+Lemma~\ref{geometry} gives order at least $a^d$ in the middle.
+Sections commute with field extension. Dovetail over $a$ and finite
+lists of local regular formulas, checking transitions and nonvanishing.
+This use of growth needs no numerical asymptotic constant.
+
+Choose a high ample twist $T$ so that all $L_i=T+iB$ for $0\le i<a$
+and also $M+B$ for $M=\sum_i L_i$ are generated. Serre generation
+\cite{Ha} ensures that interleaving twists and lists with empty
+common zero locus succeeds. From one generator $u_i$ of each list
+form $u=\prod_i u_i$. All choices give a generating list $\mathcal U$
+for $M$. Enlarge a generating list $\mathcal V$ for $M+B$ by
+\[
+ v_i=\left(\prod_{\ell\ne i}u_\ell\right)u_{i+1}\quad(i<a-1),
+ \qquad v_{a-1,j}=\left(\prod_{\ell\ne a-1}u_\ell\right)sY_j u_0
+\]
+for every choice and $j$. Each replacement adds $B$, including the
+last since $aB+L_0-L_{a-1}=B$. Thus also for $a=1$,
+\begin{equation}\label{cycle}
+ v_0\cdots v_{a-2}v_{a-1,j}=u^a sY_j.
+\end{equation}
+Off $V(s)$ select these coordinates from the $a$-fold Segre power
+of $\mathcal V$. Selection cannot increase height. At each place
+their maximum factors, and the common scalar $s(x)$ in compatible
+frames cancels globally. Hence
+\[
+ h(\pi x)\le a\HH(x),\qquad
+ \HH=h(\mathcal V)-h(\mathcal U),\qquad M_{\rm comp}=0.
+\]
+Now and only now call \eqref{input} over $K'$ with $r=1$,
+$A=B$, identical presentations and $\eps=1/2$. Subtracting half
+the height and using \eqref{contact} gives on $O$ off the images
+of $Z$ and $V(s)$
+\begin{equation}\label{branch}
+ h(y)\le2a\{d(K')+R_{K',S_1}(y)+C\}.
+\end{equation}
+No constant or exceptional set is transferred between presentations.
+
+\section{From an orbit to a finite search}
+\subsection{Splitting and minimality}
+Work in a computed splitting field $K$ containing the data.
+Check $0\le j<k$ directly. A zero Jordan block dies by time $k$,
+and the other blocks give $\sum_\lambda Q_\lambda(j)\lambda^j$
+by the entries $\binom ja\lambda^{j-a}$. For $D_K=[K:\Q]$ any
+torsion ratio of order $q$ has $\varphi(q)\le D_K$. Indeed its
+cyclotomic degree is $\varphi(q)$ \cite{Ne}. Since
+$\varphi(p^a)^2/p^a=p^{a-2}(p-1)^2$ only the factor at $2^1$
+can be below one. Thus $\varphi(q)^2\ge q/2$. Test powers through
+$2D_K^2$ exactly and take the least common multiple $L$ of the
+orders found, defaulting to one. For $0\le r<L$ set $b=k+r$ and
+\begin{equation}\label{merge}
+ u_{b+Ln}=\sum_\alpha P_\alpha(n)\alpha^n,\qquad
+ P_\alpha(X)=\sum_{\lambda^L=\alpha}\lambda^b Q_\lambda(b+LX).
+\end{equation}
+Delete zero polynomials. Distinct surviving bases have nontorsion
+ratio since torsion of an $L$th power implies torsion before powering.
+An empty list gives a whole progression. Find every nonnegative
+integer root of each remaining polynomial by taking field norms
+and substituting candidates back. Check the original value at each
+such index. This finishes singleton lists.
+
+Elsewhere any zero has an inclusion-minimal nonempty vanishing
+subsum $J$, of size $m\ge2$. Enumerate all such candidate subsets,
+requiring $[P_i(n)\alpha_i^n]_{i\in J}\in U_m$.
+Minimality need not be unique, and every candidate index will still
+be tested against the full sum.
+
+\subsection{Lower bound and descent}
+For any distinct $i,j\in J$ comparison of local maxima and the
+product inequality for heights give
+\begin{align}
+ h(y)&\ge h(y_i/y_j)\ge n h(\alpha_i/\alpha_j)
+                 -h(P_i(n))-h(P_j(n)),\label{lower}\\
+ h(P_i(n))&\le d_i\log(n+2)+B_i,\qquad
+ B_i=\log(d_i+1)+h([1:b_{i0}:\cdots:b_{id_i}]).\notag
+\end{align}
+The second line uses the ultrametric inequality at finite places.
+A nonzero number of height zero has modulus one everywhere by
+the product formula. Its powers are algebraic integers of bounded
+degree with conjugates on the unit circle. Binomial bounds on the
+minimal polynomial coefficients force repetition. This proves the
+needed Kronecker criterion. For $\beta=\alpha_i/\alpha_j$ use its
+primitive minimal polynomial $a_0\prod_\sigma(X-\beta_\sigma)$,
+$a_0>0$, and the Mahler formula \cite{BG}
+\[
+ h(\beta)=\frac{\log a_0+\sum_\sigma\log\max(1,|\beta_\sigma|)}
+ {[\Q(\beta):\Q]}.
+\]
+Outward rounding until the lower endpoint is positive gives a
+rational $0<\delta\le h(\beta)$. For a unit on the chosen circle
+another embedding must contribute, as in Appendix A.
+
+Start with $V=H_m\cap T_m$. Keep $J$ fixed. At each positive-dimensional
+retained component apply \eqref{branch} on the good open and recurse on
+\[
+ (V\setminus O)\cup(V\cap\pi(Z))\cup(V\cap\pi(V(s))).
+\]
+Projective images are closed and computed by saturated elimination.
+The two sources upstairs are proper closed in integral $X$, so their
+images have dimension below $\dim V$. The first set has the same
+strict drop. Decompose inside the torus and discard components
+missing $U_m$. Finite branching and at most $m-2$ positive-dimensional
+calls per path suffice. In dimension zero enumerate the geometric
+points and bound their heights by a rational $H_0$. For $m=2$ the
+point $[-1:1]$ has height zero.
+
+On each good open the two bounds imply
+\begin{align*}
+ \delta n&\le L_1\log(n+2)+L_0,\\
+ L_1&=2aC_1+d_i+d_j,\qquad
+ L_0=2a(d(K')+C_2+C)+B_i+B_j .
+\end{align*}
+At a leaf take $L_1=d_i+d_j$, $L_0=H_0+B_i+B_j$.
+Round upward to nonnegative rationals. Since $\log x/\sqrt x$
+has maximum $2/\exp(1)$ for $x\ge1$, setting $t=\sqrt{n+2}$
+gives $\delta t^2\le L_1t+L_0+2\delta$. Divide by $t\ge1$ to obtain
+the safe rational cutoff
+\begin{equation}\label{stop}
+ N_{\rm node}=\left\lceil
+ \left(1+\frac{L_1+L_0+2\delta}{\delta}\right)^2\right\rceil .
+\end{equation}
+Test through the maximum over all nodes and subsets in each finite
+class, also checking the separately listed polynomial roots. Every
+zero is covered and only exact zeros are kept. Map back by $b+Ln$,
+adjoin the initial prefix zeros and the whole classes. This proves
+Theorem 1.
+
+\section{Uniformity in bounded degree}
+Run the geometry once over $\Q$ with $r=b$ and no excluded finite
+place. Use rational integral components now. Their geometric
+components are transitively conjugate and each subsum hyperplane is
+rational. Thus every geometric component retained meets $U_m$.
+Resolve over $\Q$. The smooth model has disjoint geometric components,
+each birational to the corresponding component downstairs, with $B$
+big by Lemma~\ref{geometry}. The section growth argument after base
+change gives a rational nonzero section for a common $a$. Conjugacy
+makes it generically nonzero on every component. This is where the
+integral input convention of \eqref{input} matters.
+
+On an isomorphism open the point field is $F_0=\Q(y)$. For $F$
+containing it the local degree formula gives
+\[
+ R_{F_0}(y)-R_F(y)=
+ \frac1{e_F}\sum_{v\ {\rm contact}}\sum_{w\mid v}
+ (e_{w/v}-1)\log\Nm w\le d(F)-d(F_0).
+\]
+Indeed the different exponent is at least $e_{w/v}-1$ and
+discriminants are transitive \cite{Ne}. Take separate maxima of
+$2a$ and $2aC$ over the finite tree, including the leaf bounds in
+the intercept. This proves \eqref{uniform} independently of $S$
+and the recurrence.
+
+For projective nondegenerate $S$-unit sums the radical is bounded
+by the normalized total finite weight of $S$. Absorb fixed nonzero
+coefficients and enlarge $S$ first. Normalize the last coordinate
+to one. Each ratio has bounded height, so enumerate its minimal
+polynomials using the Mahler formula and elementary symmetric
+functions, then test membership in $F$, unit conditions and subsums.
+This lists every solution up to scaling.
+
+\section{Deterministic polynomial time in each fixed order}
+\subsection{Bounding all zeros with an active term}
+Take $D=k!$, $L=\operatorname{lcm}(1,\ldots,2D^2)$ and the splitting
+field $K$ of the integer characteristic polynomial. Its degree is
+at most $D$ by the permutation action. Every root is integral and
+every conjugate has modulus at most $1+M$ by the geometric series
+bound. Choose an integral combination $\theta$ of the roots with
+coefficients in $\{0,\ldots,D^2\}$ separating all embeddings.
+Each pair rules out at most $1/(D^2+1)$ of the grid by fixing all
+but one coefficient. Thus $\theta$ generates $K$ and the power-basis
+discriminant bounds the field discriminant, giving
+\[
+ d(K)\le(D-1)\log(2kD^2(1+M)),\qquad
+ h(\alpha_i)\le L\log(1+M).
+\]
+For $s$ distinct nonzero powered bases allow all degrees below $k$
+and use $t=sk\le k^2$ initial subsequence values. The columns
+$n^j\alpha_i^n$, $0\le j<k$, are independent as sequences by
+the distinct generalized eigenspaces of shift and polynomial
+independence within each. Their common monic annihilator
+$\prod_i(X-\alpha_i)^k$ has degree $t$, so the first $t$ rows
+already give an invertible matrix. If $s=0$ the tail vanishes.
+
+The entries and right side are algebraic integers. Since
+$|u_j|\le M(kM)^j$ by induction, every embedding is bounded by
+\[
+ U=(1+k^2)^k(1+M)^{Lk^2}M(kM)^{k+L(k^2+1)}.
+\]
+Cramer's rule bounds each coefficient height by
+$2\log((k^2)!\,U^{k^2})$, bounding numerator and denominator
+separately. Put $H_*=1+\log M$. Choose rational $d_*,b_*$ with
+$d(K)\le d_*H_*$ and $B_i\le b_*H_*$ by replacing $\log(1+M)$
+and $\log M$ by $H_*$ and bounding projective coefficient height
+by the sum of at most $k$ scalar heights.
+
+At a zero with any active term choose a minimal sum among the
+\emph{currently nonzero} terms. A contact needs a nonunit base or
+prefactor. Counting both valuation signs gives
+\[
+ R_K(y)\le2\sum_{i\in J}\{h(\alpha_i)+h(P_i(n))\}.
+\]
+For nontorsion ratios of degree at most $D$ compute a common
+$\delta_D>0$ by enumerating primitive polynomials with coefficients
+at most $6^D$ in modulus. Indeed height at most one implies a bound
+$2^D\exp(D)$ by Mahler measure. Remove zero and torsion, then take
+the minimum of one and certified positive lower bounds for the
+remaining finite list.
+
+Let $A,B$ be maxima in \eqref{uniform} for $2\le m\le k$, $b=D$.
+When no such sum exists the assertion is vacuous. Otherwise
+\eqref{lower} gives
+\begin{align*}
+ \delta_D n&\le p_k H_*+q_k\log(n+2),\\
+ p_k&=A(d_*+2k(L+b_*))+B+2b_*,\qquad
+ q_k=(2Ak+2)(k-1).
+\end{align*}
+Use $q_k\sqrt{n+2}\le\delta_D(n+2)/2+q_k^2/(2\delta_D)$.
+Returning to $j$ gives $j\le C_k H_*$ with
+\[
+ C_k=k+L+L(2p_k/\delta_D+2+q_k^2/\delta_D^2).
+\]
+The order-two sequence $n-M$ shows why common roots need separate
+treatment.
+
+\subsection{Finding distant common roots without large powers}
+Let $C_0$ be the companion transition, $v$ the initial state and
+$\ell$ the first-coordinate functional. On $W=\operatorname{im}C_0^k$
+the transition is invertible by stabilization of ranks. Handle
+$W=0$ directly. Put $T=C_0^L|_W$, $v_b=C_0^bv$ and let $f$ be
+the squarefree part of the characteristic polynomial of $T$.
+In $\Q[T]$ set
+\[
+ S_0=T,\qquad S_{j+1}=S_j-f(S_j)f'(S_j)^{-1}.
+\]
+The ideal $I=(f(T))$ has $I^k=0$ by Cayley--Hamilton.
+B\'ezout gives invertibility of the derivative modulo $I$, hence
+in the algebra by a finite geometric series. Each iterate stays
+congruent to $T$ modulo $I$. Taylor expansion squares the error
+ideal, so after $2^j\ge k$ one has $f(S_j)=0$. Thus $S=S_j$ is
+semisimple and invertible, $N=S^{-1}T-I_W$ belongs to the nilpotent
+ideal and $T=S(I_W+N)$ with commuting factors.
+
+Define rational polynomials
+\[
+ w(X)=\sum_{a=0}^{k-1}\binom Xa N^av_b,\qquad
+ F_j(X)=\ell S^jw(X)\quad(0\le j<k).
+\]
+Since $T^nv_b=S^nw(n)$, the spectral projections $e_\alpha$ of $S$
+give $P_\alpha=\ell e_\alpha w$ by uniqueness in \eqref{merge}.
+Thus $F_j=\sum_\alpha\alpha^jP_\alpha$. Vandermonde proves equivalence
+of simultaneous vanishing, both identically and at each integer.
+If all vanish identically output the class. Otherwise compute the monic
+gcd of the nonzero $F_j$. Use Sturm counts on its squarefree part
+inside a Cauchy bound \cite{BPR}, handling endpoint roots separately.
+Bisect only intervals containing roots to width below one and test
+integer candidates by substitution in the gcd.
+
+All dimensions, degrees, iteration counts and $L$ are fixed in $k$.
+The bounded number of rational matrix and polynomial operations
+therefore has polynomial bit cost. Bisection has polynomial depth
+by the bit length of the Cauchy bound, boundedly many live intervals
+per level and polynomial-length dyadic endpoints. The remaining
+prefix uses the bit length of $M$ in place of $\log M$, and the
+growth bound above gives polynomial bit length for its terms.
+Precomputation depends only on $k$ and may be impractical. This
+proves Theorem 2 without a variable-order time claim.
+
+\section{Extensions and effective control of small values}
+A bilateral state must lie in every transition image, equivalently
+in $\operatorname{im}C_0^k$. There the inverse gives a unique backward
+orbit. Apply Theorem 1 in both directions and count zero once.
+For simultaneous zeros intersect the descriptions, checking finite
+points directly and combining congruences by the generalized Chinese
+remainder theorem with the larger lower endpoint. No coprimality
+of recurrences is needed.
+
+For the polynomial powers in Theorem 3 split the original $n$
+by a common multiple of all torsion ratio orders at all levels.
+Merge terms whose ratios are torsion at every level, since each
+torsion multiplier is constant on a class. Keep $n$ as variable.
+For two remaining terms write $\beta_\ell$ for their base ratios
+and $h_0$ for the largest nontorsion level. The exponential part
+of the ratio has height at least
+\[
+ n^{h_0}h(\beta_{h_0})-\sum_{\ell<h_0}n^\ell h(\beta_\ell)
+ \ge \tfrac12\delta n^{h_0}
+\]
+once $n\ge\max(1,2\sum_{\ell<h_0}h(\beta_\ell)/\delta)$, using
+a certified lower bound for the leading height and upper bounds
+in the threshold. The excluded base places are fixed, so Section 3
+is unchanged. Use \eqref{stop} with $\delta/2$ beyond this threshold
+and check earlier indices. Empty merged classes again give progressions.
+
+\subsection{The real sign problem}
+Enlarge the field by complex conjugates and positive moduli at
+the specified embedding, and enlarge $L$ to kill every root of unity
+in this field. A torsion product of powered phases comes from a
+torsion product before powering, hence is one. Refining classes
+preserves distinctness of nontorsion ratios. Recompute the actual
+dominant terms after cancellation. On a nonzero class satisfying
+Theorem 3 divide by the positive dominant modulus to power $n$.
+In a free basis $\xi_1,\ldots,\xi_s$ of the phase group the result is
+\begin{equation}\label{tail}
+ F(\xi^n)+R_n,\qquad |R_n|\le\exp(-2\eta n)\quad(n\ge n_0)
+\end{equation}
+with $F$ a nonzero Laurent polynomial. Indeed bound the smaller
+modulus ratios by a rational $\rho<1$, choose rational $\eta>0$
+with $\rho\exp(3\eta)<1$, and dominate the remaining coefficient
+bound $C_0'(n+2)^k$ by $\exp(\eta n)$ using the square-root
+logarithm bound of Section 5. If the remainder vanishes choose
+any positive $\eta$.
+
+To compute the basis enumerate candidates with mutual integral
+power expressions in the generators. Check those expressions
+exactly and certify a nonzero maximal column minor of the logarithms
+of absolute values at infinity and the nonunit places by interval
+arithmetic. The kernel is torsion by Section 5. Bounded boxes
+contain finitely many group elements by bounded height and degree.
+Thus a true free basis has real-linearly independent log vectors.
+Indeed if $s$ independent group generators spanned dimension $t<s$,
+their $(N+1)^s$ sums with coefficients from zero through $N$ would
+be uniformly separated in a ball of radius $O(N)$ in dimension $t$,
+impossible by packing. Dovetailing therefore terminates.
+
+Every nontrivial integral character takes a nontorsion value at
+$\xi$. Hence every progression is dense on $(S^1)^s$ by Kronecker
+density \cite[Proposition 3.5]{OWU}. Conjugation pairs the dominant
+terms by uniqueness of the expansion, so $F$ is real on the orbit
+and by continuity on the compact torus. Decide existence of $F<0$
+there by real closed field elimination \cite{BPR}, replacing inverses
+by conjugates. A strictly negative open patch bounded away from
+zero gives infinitely many negative terms by \eqref{tail}. If $s=0$
+the nonzero constant gives the eventual sign with effective cutoff.
+It remains to treat $s>0$, $F\ge0$.
+
+\subsection{Paying for the finite contacts}
+Resolve the union of the boundary of $(\PP^1)^s$ and the closure
+of $F=0$, isomorphically off that union \cite{BEV}. For the resulting
+$\pi:X\to(\PP^1)^s$ take $D_0$ the reduced inverse boundary and
+$E$ the closure of the reduced zero locus of $F\circ\pi$ over the
+torus, including all components there. Mark $D=D_0+E$.
+The pullback of $\bigwedge_i d\log t_i$ gives a nonzero section
+$s_G$ of $K_X+D_0$ with zero divisor $G$. Thus $K_X+D\sim G+E$.
+This time only $A=\pi^*\OO(1,\ldots,1)$ needs to be big, which
+follows from the birational Segre map. Its Segre height at a lift
+of $\xi^n$ is $n\Gamma$, $\Gamma=\sum_i h(\xi_i)$.
+
+Over the fixed number field $K$ choose $M$ sufficiently ample and
+generating lists $f,g,l$ for $M,M+E,M+E+G$ respectively. Include
+$s_E f$ in $g$, where $s_E$ cuts out $E$, and $s_G g$ in $l$.
+Off $E\cup G$ the product formula gives, with local maximum norms,
+\begin{align*}
+ \delta_w(x)&=\log\frac{\|g(x)\|_w}{\|(s_E f)(x)\|_w}\ge0,\\
+ h(l(x))-h(f(x))&\ge h(g(x))-h(f(x))
+                 =e_K^{-1}\sum_w\delta_w(x).
+\end{align*}
+Present the left difference to \eqref{input}. Take the projective
+graph closure recording a closed embedding, $\pi$ and the morphism
+of $g$. Mark the union of the pulled-back base boundary and the
+vanishing of all coordinates indexed by $s_E f$ in the $g$ factor.
+Its generic support is $D$. Include infinity and all nonunit places
+of the $\xi_i$ in $S$. Outside $S$ the base avoids the boundary.
+Every counted place therefore has all $s_E f$ coordinates zero
+after primitive reduction of $g$, giving $\delta_w\ge\log\Nm w$.
+Subtract these contributions in \eqref{input} with $r=1$. At the
+chosen embedding $v$ we retain
+\begin{equation}\label{local}
+ \delta_v(x)\le e_K\{d(K)+C+\eps n\Gamma\}
+\end{equation}
+for the unique lift outside $Z\cup V(s_G)$ on the isomorphism open.
+
+Choose $q\ge1$ dominating the multiplicities of the zeros of
+$F\circ\pi$ over the torus. There $s_E^q/(F\circ\pi)$ is regular
+by smoothness and the divisor inequality. Consequently on the compact
+inverse image of $(S^1)^s$ one has
+\[
+ \left(\frac{\|(s_E f)(x)\|_v}{\|g(x)\|_v}\right)^q
+ \le C'|F(\pi x)|.
+\]
+Indeed use local frames and a nonvanishing coordinate of $g$ to
+bound the quotient continuously across each zero. One may search
+jointly for integers $q,C'\ge1$ satisfying this inequality by real
+quantifier elimination in projective charts, squaring moduli and
+splitting maxima into finitely many cases. Fix them before choosing
+rational $\eps>0$ with $qe_K\eps\Gamma<\eta$ and calling
+\eqref{input}. Equation \eqref{local} then yields
+\[
+ |F(\xi^n)|\ge c\exp(-\eta n),\qquad
+ c=(C')^{-1}\exp(-qe_K(d(K)+C))>0.
+\]
+
+The image of $Z\cup V(s_G)$ together with the nonisomorphism
+locus lies in a computable proper closed subset of the base.
+Take a nonzero Laurent equation vanishing on its torus part.
+On substitution the distinct monomials have pairwise nontorsion
+base ratios. A whole progression of zeros would contradict
+Vandermonde on the powered bases. Theorem 1 thus lists finitely
+many exceptional indices. Beyond these and an effective point
+where $\exp(-\eta n)<c$, the normalized terms are positive.
+Use a rational lower approximation to $c$ and check the finite
+prefix by exact algebraic signs. Whole zero classes are nonnegative.
+This proves Theorem 3 without Baker estimates or Schanuel assumptions.
+
+\section{What one call and one sign test leave open}
+For $m\ge3$, $H_m\simeq\PP^{m-2}$. Up to $m-2$ coordinate cuts
+meet transversely and $m-1$ have empty intersection. Thus
+$K_{H_m}+D\simeq\OO(-(m-1)+m)=\OO(1)$. The restricted coordinate
+list with trivial denominator and the product equation give
+\eqref{branch} with $a=1$ immediately. For $m=3$ only points remain.
+
+In the release \cite{V}, \texttt{SharpHigherABC.lean} uses $n+1$
+terms, a bound on the relative degree of the ratio field and
+$\exists P\,\forall u>0\,\exists C$ off the homogeneous equation
+$P=0$, with $P=1$ for $n=2$. In
+\texttt{MinimalFourTerm\allowbreak Exception.lean} the estimate still has
+$\forall u>0\,\exists C$. Its computation clause gives exceptional
+curve equations and their product for rational $c>1$. Neither
+signature computes the constants and points recursively for arbitrary
+length. We use the effective solver of Theorem A itself.
+
+In $H_4$ consider the conic
+\[
+ [t^2:-(1-t)^2:-2t:1],\qquad t=2^j,\quad j\ge2 .
+\]
+The homogenized coordinates span the full quadratic system, so the
+curve is smooth. Its boundary has tangencies at zero and infinity.
+Singletons and the three pairs containing the last coordinate are
+nonzero, and complements suffice. Yet
+\[
+ h=2j\log2,\qquad R_\Q=\log\operatorname{rad}(2(2^j-1))
+ \le(j+1)\log2.
+\]
+For $1<c<2$ a bound $h\le c R_\Q+C$ forces the closed exception
+to contain the curve by infinitely many violations. At coefficient
+two this example alone forces no such inclusion, but enlarging the
+returned exception by the curve is permitted. The singular cusp in
+Appendix A illustrates the separate interior problem.
+
+Bacik's Example 4 \cite{Ba} has $v_n=(1+2^n)(1+(-4)^n)\ne0$
+for every integer $n$. Modulo an odd prime power take half the
+order of $2$ if even, using uniqueness of the involution, and the
+order itself if odd. The first or second factor respectively vanishes.
+Modulo three one needs odd $n$, modulo five one needs $n\equiv2\bmod4$.
+Thus modulus fifteen already obstructs a common witness.
+
+Finally put $\lambda=(3+4i)/5=\exp(i\theta)$. The order-six sequence
+\[
+ n(1-\cos n\theta)+c\sin n\theta,\qquad c\in\Q_{>0},
+\]
+has double roots $1,\lambda,\lambda^{-1}$. For $z=\tan(n\theta/2)$
+the value is $2z(nz+c)/(1+z^2)$. For $n>0$ negativity requires
+exactly $-c/n<z<0$. The missing half-turn would be positive.
+An exponential lower bound for a fixed Laurent polynomial cannot
+decide repeated visits to this shrinking interval. We make no
+general repeated-dominant-root sign claim \cite[Section 5]{OWP}.
+
+\appendix
+\section{Deterministic finite checks}
+The data below are from \texttt{scripts/verify.log}, reproducible
+by running \texttt{python3 scripts/verify.py} in the tool directory.
+The Python standard library checks use exact zero tests. Displayed
+logarithms are diagnostics. No run of the general Theorem A solver,
+independent peer review or Lean 4 formalization is claimed.
+
+\subsection{Module 1}
+For A put $a=16+63i$, $b=33+56i$. For B take
+$\zeta+\zeta^{-1}=(1-\sqrt{13})/2$ with positive imaginary part.
+The five inputs, with E starting at $u_0=1$, are
+\begin{align*}
+ {\rm A}\quad u_n&=a^n+\bar a^n+b^n+\bar b^n-98,\\
+ {\rm B}\quad u_n&=\zeta^n+\zeta^{-n}+n^3-2,\\
+ {\rm C}\quad 6u_n&=(n-7)((n-5)3^n+(n^2+5)2^n),\\
+ {\rm D}\quad u_n&=(1-(-1)^n)(125\cdot2^n-1000+125\cdot3^n-27\cdot5^n),\\
+ {\rm E}\quad u_{j+1}&=(1+12j)2^j+(1+41j)3^j-(3+6j)17^j+1 .
+\end{align*}
+The excluded rational primes are respectively $\{5,13\}$, $\{3,13\}$,
+$\{2,3\}$, $\{2,3,5\}$ and $\{2,3,17\}$. In B the Salem polynomial
+$X^4-X^3-X^2-X+1$ has real roots $\lambda>1$ and $\lambda^{-1}$
+besides the circular pair. Indeed the quadratic discriminant over
+$\Q(\sqrt{13})$ has norm $-3$, so the quartic is irreducible.
+Thus $h(\zeta^2)=\frac12\log\lambda$.
+
+Over $0\le n\le10^4$ the zero lists in order are $\{1\}$, $\{0\}$,
+$\{0,1,7\}$, all evens together with $3$ (5002 zeros), and $\{1,2\}$.
+The table gives order, number measured, last measured index, final
+linear term, contact and height, maximum contact and last measured
+index with $\mathcal L\le N$. The coordinates need not sum to zero
+at a measurement.
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{crrrrrrrr}
+\toprule
+ & $k$ & Count & Last & $\mathcal L$ & $N$ & $h$ & $\max N$ & Last $\le$\\
+\midrule
+A&5&10001&10000&41743.872699&2.639057&41743.872699&2.639057&0\\
+B&6&10001&10000&2717.675362&27.631021&2731.490873&27.631021&40\\
+C&7&9999&10000&10986.122887&23.313033&10992.624677&27.629321&0\\
+D&8&5000&9999&16091.160249&0.000000&16091.237210&0.000000&1\\
+E&8&10000&10000&28329.300227&32.442966&28340.302277&34.522108&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+In C the tuples (index, gcd, primitive radical, raw radical) are
+$(10,5,7,35)$ and $(20,15,1,65)$. In D the odd class at $3$
+splits into two cancelling pairs. In E the first two tail points
+$(1,1,-3,1)$ and $(26,126,-153,1)$ are minimal sums on
+\[
+ W(t)=[1+t^2:1+t^3:-3-t^2-t^3:1]
+\]
+at $t=0,5$ with radicals $1,91$. The latter reduces into the cusp
+modulo five with all coordinates units. Marking the interior point
+would charge an extra $\log5$.
+
+\subsection{Modules 2 through 5}
+For the conic, all 14 proper nonempty subsums survived for
+$2\le j\le60$. The maximum $R_\Q/h$ was $0.646241$ (rounded)
+at $j=2$, below $0.75$. Module 3 checked \eqref{cycle} in 240
+rational instances for $1\le a\le5$, tested \eqref{stop} and found
+minimum $\varphi(q)^2/q=1/2$ through 2000. Module 4 recovered
+$f(S)=0$, $SN=NS$, $N^4=0\ne N^3$ and monic gcd $X-7$ from
+the $7\times7$ companion of C. Module 5 found no Bacik zero through
+500, solutions for both exponents one and two at all 24 odd primes
+through 97, and none modulo 15. For the double-root example at
+$c=2$ the only negative index through 1000 was 27.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Al} L. Alp\"oge and collaborators, \href{https://alpo.ge/statements_only.tar.gz}{Statement archive}, 7 December 2026.
+\bibitem{Ba} P. Bacik, Twisted rational zeros and local-global principles for linear recurrence sequences, 2026, \arx{2609.16392}, Example 4 and Theorem 5.
+\bibitem{BO} P. Bacik, J. Ouaknine, D. Purser and J. Worrell, On the $p$-adic Skolem problem,
+\href{https://doi.org/10.4230/LIPIcs.STACS.2026.8}{STACS 2026, article 8},
+\arx{2504.14413v4}.
+\bibitem{BPR} S. Basu, R. Pollack and M.-F. Roy,
+\emph{Algorithms in Real Algebraic Geometry}, second edition, Springer, 2006.
+\bibitem{Bi} Y. Bilu, F. Luca, J. Nieuwveld, J. Ouaknine, D. Purser
+and J. Worrell, Skolem meets Schanuel, MFCS 2022, \arx{2204.13417}.
+\bibitem{BG} E. Bombieri and W. Gubler, \emph{Heights in Diophantine
+Geometry}, Cambridge University Press, 2006.
+\bibitem{BEV} A. Bravo, S. Encinas and O. Villamayor,
+A simplified proof of desingularization and applications, 2002,
+\arx{math/0206244}.
+\bibitem{Co} H. Cohen, \emph{A Course in Computational Algebraic
+Number Theory}, Springer, 1993.
+\bibitem{Go} D. Goel, Effective growth, Pisot $d$-th root, and sparse Hadamard quotient theorems for linear recurrence sequences, \href{https://hexagonmath.org/pdf/2612.01119v1}{Hexagon 2612.01119v1}, Section 1.2, December 2026.
+\bibitem{GP} G.-M. Greuel and G. Pfister, \emph{A Singular Introduction
+to Commutative Algebra}, second edition, Springer, 2008.
+\bibitem{Ha} R. Hartshorne, \emph{Algebraic Geometry}, Springer, 1977.
+\bibitem{Li} R. Lipton, F. Luca, J. Nieuwveld, J. Ouaknine, D. Purser
+and J. Worrell, \href{https://people.mpi-sws.org/~joel/publications/skolem_five22.pdf}{On the Skolem problem and the Skolem conjecture}, LICS 2022.
+\bibitem{LOW} F. Luca, J. Ouaknine and J. Worrell, Conjectural decidability of the Skolem problem, 2026,
+\arx{2607.15510}, Conjecture 4.2 and Theorems 4.3 and 5.1.
+\bibitem{Ne} J. Neukirch, \emph{Algebraic Number Theory}, Springer, 1999.
+\bibitem{V} OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},
+December 2026, family 383, \href{https://github.com/openai/math}{manuscript and Lean sources}.
+\bibitem{OWU} J. Ouaknine and J. Worrell, Ultimate positivity is
+decidable for simple linear recurrence sequences, \arx{1309.1914}.
+\bibitem{OWP} J. Ouaknine and J. Worrell, Positivity problems for
+low-order linear recurrence sequences, \arx{1307.2779}.
+\bibitem{Sk} T. Skolem, Ein Verfahren zur Behandlung gewisser
+exponentialer Gleichungen und diophantischer Gleichungen,
+8th Scandinavian Mathematical Congress, Stockholm 1934,
+proceedings published 1935, 163--188.
+\end{thebibliography}
+\end{document}

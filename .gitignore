@@ -1,0 +1,25 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.nav
+*.snm
+
+# Keep deterministic verification logs inside scripts/
+!*/scripts/*.log
+!scripts/*.log
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+.DS_Store
+*.tmp
+
+# Local Lake dependencies and builds
+.lake/
