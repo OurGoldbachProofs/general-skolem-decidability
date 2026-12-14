@@ -1,8 +1,8 @@
 # 一般 Skolem 判定、固定阶确定性多项式时间算法与主单根正性判定 / General Skolem Decidability, Fixed-Order Deterministic Polynomial Time, and Dominant-Simple Positivity
 
-**2026 年 12 月 14 日，Goldbach 项目首次用 Lean 解决了任意正阶整数线性递推的 Skolem 问题**，即判定序列是否出现零项。项目还形式化证明了**有效 Skolem–Mahler–Lech 定理的整数版**，可计算所有零项的位置，并将它们表示为有限集与有限多个等差数列的并。
+**2026 年 12 月 14 日，Goldbach 项目用 Lean 形式化证明了任意正阶整数线性递推的 Skolem 问题可判定**，即判定序列是否出现零项。项目还形式化证明了**有效 Skolem–Mahler–Lech 定理的整数版**，可计算所有零项的位置，并将它们表示为有限集与有限多个等差数列的并。
 
-[上游主仓](https://github.com/CGandGameEngineLearner/goldbach-proofs)首次合入时间（北京时间）为[完整零集 11:31:35](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10929)、[零点判定 11:34:34](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10930)。[两项整数版主定理均已通过编译和公理检查](https://github.com/OurGoldbachProofs/integer-skolem-lean/actions/runs/49236277772)。“首次”限于上游项目验收记录，全球优先权尚未核定。
+[上游主仓](https://github.com/CGandGameEngineLearner/goldbach-proofs)首次合入时间（北京时间）为[完整零集 11:31:35](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10929)、[零点判定 11:34:34](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10930)。[两项整数版主定理均已通过编译和公理检查](https://github.com/OurGoldbachProofs/integer-skolem-lean/actions/runs/49236277772)。更早的 [Baccetti v1.0.0](https://github.com/fcescob/skolem/releases/tag/v1.0.0) 已于北京时间 2026 年 12 月 13 日 09:31:15 公开[同范围的 Lean 判定与零集证明](https://github.com/fcescob/skolem/blob/31fa2fa0a4895f0bd7d2bbe0518a1d750a43c5fb/Audit.lean#L9-L20)。本项目不主张全球首证。
 
 **[Lean 复现与逐题清单](https://github.com/OurGoldbachProofs/integer-skolem-lean)**　配套仓库主分支现含整数与共同本原元编码的代数数递推判定和零集分解，以及受限正性定理。固定阶多项式时间结论仍按本文手稿评价。
 
