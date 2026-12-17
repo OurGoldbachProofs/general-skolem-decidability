@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Erdos/SkolemMergedTail.lean": "1c4c56ff1a1e3fa0dd7a271fbc50e4eb6601d6a0b004d645cfbc7aa0b5449e9a"
+  },
+  "harvested_at": "2026-12-17T20:01:10Z",
+  "module": "Conjectures.Erdos.SkolemMergedTail",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "https://github.com/OurGoldbachProofs/general-skolem-decidability/blob/cb108ea1bd05e5d0bc59a58413bf486182ff970c/paper/main.tex#L360-L386",
+  "task_id": "L-erdos-skolem-merged-tail",
+  "upstream_commit": "5073afbdcbc690e21f4e0cd0e6479e0d98fb5a1f"
+}
