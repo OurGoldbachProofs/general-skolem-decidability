@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Erdos/SkolemPowerDiscriminant.lean": "59ded1b5ea8483f1eee7562f2f22d7c77f0260fbe67bd0bd0e6d16738ca5cf1c"
+  },
+  "harvested_at": "2026-12-17T20:01:10Z",
+  "module": "Conjectures.Erdos.SkolemPowerDiscriminant",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "https://github.com/OurGoldbachProofs/general-skolem-decidability/blob/cb108ea1bd05e5d0bc59a58413bf486182ff970c/paper/main.tex#L490-L495",
+  "task_id": "L-erdos-skolem-power-discriminant",
+  "upstream_commit": "5073afbdcbc690e21f4e0cd0e6479e0d98fb5a1f"
+}

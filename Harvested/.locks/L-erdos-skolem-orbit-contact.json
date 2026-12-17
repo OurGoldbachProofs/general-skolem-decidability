@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Erdos/SkolemOrbitContact.lean": "cbc79aef1fc2ca07b633b4c865e690b4a4ebe582ef0309084dddc3fed27f4e0f"
+  },
+  "harvested_at": "2026-12-17T20:01:10Z",
+  "module": "Conjectures.Erdos.SkolemOrbitContact",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "https://github.com/OurGoldbachProofs/general-skolem-decidability/blob/cb108ea1bd05e5d0bc59a58413bf486182ff970c/paper/main.tex#L516-L521",
+  "task_id": "L-erdos-skolem-orbit-contact",
+  "upstream_commit": "5073afbdcbc690e21f4e0cd0e6479e0d98fb5a1f"
+}

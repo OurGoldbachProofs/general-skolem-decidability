@@ -1,0 +1,23 @@
+{
+  "files": {
+    "Conjectures/Erdos/SkolemCoeffVector.lean": "53553a7359376c065c3d1719b3b855b0f652620241e22e676ab7105db4874d25",
+    "Conjectures/Erdos/SkolemConfluentSamples.lean": "0ae40851547229e0c85925c7112c1d1d3a25fe121e8f70774e1223530843adea",
+    "Conjectures/Erdos/SkolemGridSeparator.lean": "50cf8621e895b0760f3d631f87252d5f9aba57b26e30ac2e2b766e0e1f227b10",
+    "Conjectures/Erdos/SkolemInputCertificate.lean": "3ceceb386ab2492772ab0b1c310f6fd0ae187cf613224821d78c9b13c54c9077",
+    "Conjectures/Erdos/SkolemInputEnvelope.lean": "6994c0a70350fb2fed371559327b781b7faaa6a46276a0b49b52a248ad5a5b6c",
+    "Conjectures/Erdos/SkolemIntegralDeterminant.lean": "f8d68c5469758384eb83f7c051418ec3eb8f0243461337d10e5b58611dae339d",
+    "Conjectures/Erdos/SkolemMergedTail.lean": "1c4c56ff1a1e3fa0dd7a271fbc50e4eb6601d6a0b004d645cfbc7aa0b5449e9a",
+    "Conjectures/Erdos/SkolemRootField.lean": "a1374e4aaf0a0061d5fe91b944241963153d3a0169b20691091e1d88d02a802f",
+    "Conjectures/Erdos/SkolemSampleDescent.lean": "63052177cca02461798202eda35b83cdfdbf300fdfe71472c69a30b3225c290b",
+    "Conjectures/Erdos/SkolemSampleHeight.lean": "325facb241c98bc95e877d5345f0ca98dcbe98967b4fc1ffeced968810d708c6",
+    "Conjectures/Erdos/SkolemTailSpectrum.lean": "184f3c08dff581f6f2028846e81afbee5a8561bbd49897cee00f33a75d121fb0",
+    "Conjectures/Erdos/SkolemTupleDiscriminant.lean": "7b9476b189c02b4b356b9c44fd73c2d8a53537a2e6452f6fba7ddda973fb087c"
+  },
+  "harvested_at": "2026-12-17T20:01:10Z",
+  "module": "Conjectures.Erdos.SkolemInputCertificate",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "https://github.com/OurGoldbachProofs/general-skolem-decidability/blob/cb108ea1bd05e5d0bc59a58413bf486182ff970c/paper/main.tex#L483-L515",
+  "task_id": "L-erdos-skolem-input-certificate",
+  "upstream_commit": "5073afbdcbc690e21f4e0cd0e6479e0d98fb5a1f"
+}
