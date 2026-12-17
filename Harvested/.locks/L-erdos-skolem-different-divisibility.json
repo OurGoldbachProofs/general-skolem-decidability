@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Erdos/SkolemDifferentDivisibility.lean": "57e205bed6f6a4e8eb04648b44c55062326b267ff8a310775ce8c1ffb321df6d"
+  },
+  "harvested_at": "2026-12-17T20:01:06Z",
+  "module": "Conjectures.Erdos.SkolemDifferentDivisibility",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "https://github.com/OurGoldbachProofs/general-skolem-decidability/blob/cb108ea1bd05e5d0bc59a58413bf486182ff970c/paper/main.tex#L463-L469",
+  "task_id": "L-erdos-skolem-different-divisibility",
+  "upstream_commit": "5073afbdcbc690e21f4e0cd0e6479e0d98fb5a1f"
+}
