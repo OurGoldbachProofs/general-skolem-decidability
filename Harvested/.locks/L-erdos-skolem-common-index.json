@@ -1,0 +1,15 @@
+{
+  "files": {
+    "Conjectures/Erdos/SkolemCommonIndex.lean": "0469cb5e1d5981b20fb12396ddabfed8d5a2eeea4bd2bf646ae1adffe375d570",
+    "Conjectures/Erdos/SkolemCommonIndex/Integral.lean": "05d1ca3a8a3f3ba6dc1e7985794518347d50cdfe90ccfce20471faf03e547f60",
+    "Conjectures/Erdos/SkolemCommonIndex/Rank.lean": "6c64a2d7b40d81f105b7ddb41933cebdfd44644ed277afbb3eb6c3303c59a3da",
+    "Conjectures/Erdos/SkolemCommonIndex/Samples.lean": "b275a0a52d1db5428abd0bfff7a881cfc25f09c0aa1b1609ec9a77d144392b44"
+  },
+  "harvested_at": "2026-12-17T20:01:06Z",
+  "module": "Conjectures.Erdos.SkolemCommonIndex",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "https://github.com/OurGoldbachProofs/general-skolem-decidability/blob/cb108ea1bd05e5d0bc59a58413bf486182ff970c/paper/main.tex#L546-L588",
+  "task_id": "L-erdos-skolem-common-index",
+  "upstream_commit": "5073afbdcbc690e21f4e0cd0e6479e0d98fb5a1f"
+}

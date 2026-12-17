@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Erdos/SkolemConfluentSamples.lean": "0ae40851547229e0c85925c7112c1d1d3a25fe121e8f70774e1223530843adea"
+  },
+  "harvested_at": "2026-12-17T20:01:06Z",
+  "module": "Conjectures.Erdos.SkolemConfluentSamples",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "https://github.com/OurGoldbachProofs/general-skolem-decidability/blob/cb108ea1bd05e5d0bc59a58413bf486182ff970c/paper/main.tex#L498-L514",
+  "task_id": "L-erdos-skolem-confluent-samples",
+  "upstream_commit": "5073afbdcbc690e21f4e0cd0e6479e0d98fb5a1f"
+}
