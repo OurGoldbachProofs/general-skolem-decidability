@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Erdos/SkolemActiveSubsum.lean": "7bcd9e7197cff8388557f9f27685181f7911e4ba06d722d7b0f02bf833ab67fb"
+  },
+  "harvested_at": "2026-12-17T20:01:06Z",
+  "module": "Conjectures.Erdos.SkolemActiveSubsum",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "https://github.com/OurGoldbachProofs/general-skolem-decidability/blob/cb108ea1bd05e5d0bc59a58413bf486182ff970c/paper/main.tex#L516-L518",
+  "task_id": "L-erdos-skolem-active-subsum",
+  "upstream_commit": "5073afbdcbc690e21f4e0cd0e6479e0d98fb5a1f"
+}
