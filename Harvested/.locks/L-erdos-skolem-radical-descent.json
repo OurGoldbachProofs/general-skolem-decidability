@@ -1,0 +1,15 @@
+{
+  "files": {
+    "Conjectures/Erdos/SkolemContactRestriction.lean": "bb8469c6e4b2aeb7435906e2cefa94c512dd4fe6b60d9c4751f2f55a7938a59a",
+    "Conjectures/Erdos/SkolemDifferentDivisibility.lean": "57e205bed6f6a4e8eb04648b44c55062326b267ff8a310775ce8c1ffb321df6d",
+    "Conjectures/Erdos/SkolemRadicalDescent.lean": "8741d698790cb00701359175a70f69b43b8220abd927b0be8f4d132f5902cdf2",
+    "Conjectures/Erdos/SkolemRadicalLift.lean": "4ee7db67064cb06f4da8e03ee864ea1f4502fae921a31ea424a403c4b55c69fc"
+  },
+  "harvested_at": "2026-12-17T20:01:10Z",
+  "module": "Conjectures.Erdos.SkolemRadicalDescent",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "https://github.com/OurGoldbachProofs/general-skolem-decidability/blob/cb108ea1bd05e5d0bc59a58413bf486182ff970c/paper/main.tex#L460-L471",
+  "task_id": "L-erdos-skolem-radical-descent",
+  "upstream_commit": "5073afbdcbc690e21f4e0cd0e6479e0d98fb5a1f"
+}
