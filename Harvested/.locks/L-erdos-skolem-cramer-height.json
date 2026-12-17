@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Conjectures/Erdos/SkolemCramerHeight.lean": "cbec70d5d5aec22157308119f3f26cecfd215c64b987c407380fccb0bbbf977a",
+    "Conjectures/Erdos/SkolemIntegralDeterminant.lean": "f8d68c5469758384eb83f7c051418ec3eb8f0243461337d10e5b58611dae339d"
+  },
+  "harvested_at": "2026-12-17T20:01:06Z",
+  "module": "Conjectures.Erdos.SkolemCramerHeight",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "https://github.com/OurGoldbachProofs/general-skolem-decidability/blob/cb108ea1bd05e5d0bc59a58413bf486182ff970c/paper/main.tex#L508-L513",
+  "task_id": "L-erdos-skolem-cramer-height",
+  "upstream_commit": "5073afbdcbc690e21f4e0cd0e6479e0d98fb5a1f"
+}
